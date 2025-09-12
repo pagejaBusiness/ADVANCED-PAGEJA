@@ -23,33 +23,41 @@ function Examples() {
     },
     {
       img: tatoos,
-      title: "Landing Page para estudio de Tatuagens",
-      desc: "Mostre sua galeria de tatoos, com imagens reais de artes exclusivas e facilite agendamentos online. Os clientes podem escolher o que melhor se adapta ao seu estilo.",
+      title: "Landing Page para Estúdio de Tatuagens",
+      desc: "Mostre sua galeria de tatuagens, com imagens reais de artes exclusivas e facilite agendamentos online. Os clientes podem escolher o que melhor se adapta ao seu estilo.",
     },
   ];
 
   return (
-    <section className="bg-gray-50 py-28 relative overflow-hidden">
-      {/* Blobs decorativos */}
-      <div className="absolute top-20 right-20 w-80 h-80 bg-indigo-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 left-20 w-72 h-72 bg-blue-200/20 rounded-full blur-2xl"></div>
+    <section className="relative bg-[#0A0A23] py-28 overflow-hidden">
+      {/* Blobs neon animados */}
+      <motion.div
+        className="absolute top-20 right-20 w-80 h-80 bg-pink-500/20 rounded-full blur-3xl"
+        animate={{ x: [0, 30, 0], y: [0, 20, 0] }}
+        transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute bottom-20 left-20 w-72 h-72 bg-cyan-400/15 rounded-full blur-2xl"
+        animate={{ x: [0, -20, 0], y: [0, -10, 0] }}
+        transition={{ repeat: Infinity, duration: 14, ease: "easeInOut" }}
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.h2
-          className="text-4xl lg:text-5xl font-bold text-center text-gray-900 mb-6"
+          className="text-4xl lg:text-5xl font-extrabold text-center text-white mb-6"
           initial={{ opacity: 0, y: -40 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 1 }}
         >
           Exemplos de{" "}
-          <span className="bg-gradient-to-r from-indigo-600 to-blue-500 bg-clip-text text-transparent">
+          <span className="bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 bg-clip-text text-transparent">
             Landing Pages que funcionam para negócios locais
           </span>
         </motion.h2>
 
         <motion.p
-          className="text-center max-w-3xl mx-auto text-lg text-gray-700 mb-20"
+          className="text-center max-w-3xl mx-auto text-lg text-gray-300 mb-20"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -60,29 +68,29 @@ function Examples() {
           conquistar clientes locais.
         </motion.p>
 
-        <div className="grid md:grid-cols-3 gap-12">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
           {exemplos.map((ex, i) => (
             <motion.div
               key={i}
-              className="bg-white rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500 overflow-hidden group"
+              className="bg-[#111135] rounded-2xl shadow-[0_0_30px_rgba(255,0,255,0.3),0_0_50px_rgba(0,255,255,0.2)] overflow-hidden cursor-pointer transform transition-all duration-500 hover:scale-105"
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: i * 0.2 }}
-              whileHover={{ scale: 1.03 }}
             >
               <div className="overflow-hidden">
                 <motion.img
                   src={ex.img}
                   alt={ex.title}
                   className="w-full h-56 object-cover group-hover:scale-110 transition-transform duration-700"
+                  whileHover={{ scale: 1.05 }}
                 />
               </div>
               <div className="p-6">
-                <h3 className="text-xl font-semibold text-gray-900 mb-3 group-hover:text-indigo-600 transition">
+                <h3 className="text-xl font-bold text-white mb-3">
                   {ex.title}
                 </h3>
-                <p className="text-gray-600">{ex.desc}</p>
+                <p className="text-white/80">{ex.desc}</p>
               </div>
             </motion.div>
           ))}

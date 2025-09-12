@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { FaInstagram } from "react-icons/fa"; // import do ícone do Instagram
 
 function CTA() {
   return (
@@ -17,9 +18,11 @@ function CTA() {
           agora e transforme sua ideia em realidade!
         </p>
         <a
-          href="#contact"
-          className="inline-block bg-white text-purple-600 font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition-colors duration-300"
+          href="https://www.instagram.com/pagej_aa/"
+          target="_blank"
+          className="inline-flex items-center justify-center bg-white text-purple-600 font-semibold py-3 px-8 rounded-full shadow-lg hover:bg-gray-100 transition-colors duration-300 gap-2"
         >
+          <FaInstagram size={20} />
           Solicite Agora
         </a>
       </motion.div>

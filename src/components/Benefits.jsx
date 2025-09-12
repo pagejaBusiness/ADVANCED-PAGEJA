@@ -2,7 +2,7 @@ import { motion } from "framer-motion";
 import { FaChartLine, FaHandshake, FaBullseye, FaWallet } from "react-icons/fa";
 
 function Benefits() {
-  const benefits = [
+       const benefits = [
     {
       icon: <FaChartLine className="w-10 h-10 text-indigo-700" />,
       title: "Mais vendas e resultados mensuráveis",
@@ -34,10 +34,18 @@ function Benefits() {
   ];
 
   return (
-    <section className="relative bg-gradient-to-b from-gray-50 to-white py-28 overflow-hidden">
-      {/* detalhes de fundo */}
-      <div className="absolute top-0 left-0 w-72 h-72 bg-indigo-200/30 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-blue-200/20 rounded-full blur-2xl"></div>
+    <section className="relative bg-white py-28 overflow-hidden">
+      {/* Elementos de fundo neon sutis */}
+      <motion.div
+        className="absolute top-10 left-10 w-72 h-72 bg-pink-300/10 rounded-full blur-3xl"
+        animate={{ x: [0, 15, 0], y: [0, 10, 0] }}
+        transition={{ repeat: Infinity, duration: 12, ease: "easeInOut" }}
+      />
+      <motion.div
+        className="absolute bottom-10 right-10 w-80 h-80 bg-cyan-400/10 rounded-full blur-2xl"
+        animate={{ x: [0, -20, 0], y: [0, -15, 0] }}
+        transition={{ repeat: Infinity, duration: 14, ease: "easeInOut" }}
+      />
 
       <div className="container mx-auto px-6 relative z-10">
         <motion.h2
@@ -57,14 +65,14 @@ function Benefits() {
           {benefits.map((benefit, index) => (
             <motion.div
               key={index}
-              className={`relative group bg-white p-8 rounded-2xl shadow-lg hover:shadow-2xl transition-all duration-500`}
+              className="relative group bg-white p-8 rounded-2xl shadow-lg hover:shadow-[0_0_30px_rgba(0,255,255,0.2),0_0_20px_rgba(255,0,255,0.2)] transition-all duration-500 cursor-pointer"
               initial={{ opacity: 0, y: 60 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.8, delay: index * 0.2 }}
               whileHover={{ scale: 1.03 }}
             >
-              {/* Glow decorativo */}
+              {/* Glow decorativo ao hover */}
               <div
                 className={`absolute inset-0 rounded-2xl bg-gradient-to-r ${benefit.accent} opacity-0 group-hover:opacity-10 transition duration-500`}
               ></div>
