@@ -29,7 +29,7 @@ function Hero() {
             e transmite a credibilidade que o seu negócio precisa.
           </p>
           <motion.a
-            href="#contact"
+            href="#cta"
             className="inline-block bg-gradient-to-r from-pink-500 via-purple-500 to-cyan-400 text-white font-semibold px-8 py-4 rounded-xl shadow-[0_0_20px_rgba(255,0,255,0.5),0_0_40px_rgba(0,255,255,0.3)] hover:shadow-[0_0_25px_rgba(255,0,255,0.6),0_0_50px_rgba(0,255,255,0.4)] transition-all duration-300"
             whileHover={{ scale: 1.08 }}
             whileTap={{ scale: 0.95 }}
